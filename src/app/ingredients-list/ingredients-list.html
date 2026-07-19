@@ -1,0 +1,32 @@
+<table class="table table-striped text-center">
+  <thead>
+    <tr>
+      <th scope="col"></th>
+      <th scope="col">Nombre</th>
+      <th scope="col">Prcio</th>
+      <th scope="col">Maximo</th>
+      <th scope="col">Seleccion</th>
+      <th scope="col"></th>
+
+    </tr>
+  </thead> 
+  <tbody>
+    @for(ingredient of ingredients(); track ingredient.id){
+    <tr>
+      <td scope="row"><img class="img" [src]="ingredient.img" alt=""></td>
+      <td>{{ingredient.name}}</td>
+      <td>{{ingredient.price}}</td>
+      <td>@if(ingredient.max > (ingredient.cantSelected + ingredient.quantity)){{{ingredient.max}}} @else {<span class="badge text-bg-warning">maximo</span>}</td>
+      <td class="">
+        <app-input-number [(quantity)]="ingredient.quantity" [cantSelected]="ingredient.cantSelected"  [max]="ingredient.max" (maxRiched)="maxRiched($event)"></app-input-number>
+      </td>
+      <td>
+        <button  class=" btn btn-primary" (click)="addToCart(ingredient)" [disabled]="ingredient.max == ingredient.cantSelected  ">Agregar</button> 
+        {{ingredient.cantSelected}} / {{ingredient.quantity}}
+      </td>
+
+    </tr>
+}
+  </tbody>
+</table>
+

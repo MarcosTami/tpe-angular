@@ -1,0 +1,21 @@
+<ul class="d-flex justify-content-center">
+    <div>
+    @for(i of (ingredientList$|async); track i.name){
+        <li class="row">
+<!-- 
+            <button type="button" class="btn-close mt-1 ms-1" aria-label="Close" (click)="undoSelection(i)"></button>
+            <div class="col-12 text-center"><img [src]="i.img" alt=""></div> 
+            <div class="col-12 text-center">{{i.name | uppercase}} X {{i.cantSelected}}</div>
+            <div class="col-12 text-center"></div> -->
+
+            <div class="card ingredient" style="width: 18rem;">
+                <button type="button" class="btn-close mt-1" aria-label="Close" (click)="undoSelection(i)"></button>
+            <div class="text-center"><img [src]="i.img" class="card-img-top text-center" alt="..."></div>
+            <div class="card-body">
+                <p class="card-text text-center">{{i.name | uppercase}} X {{i.cantSelected}}</p>
+            </div>
+            </div>
+        </li>
+    }
+    </div>
+</ul>
